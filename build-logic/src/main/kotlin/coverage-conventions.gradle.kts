@@ -13,7 +13,7 @@ kover {
     reports {
         filters {
             excludes {
-                annotatedBy("cat.coeli.alerts.kotlinutils.ExcludeFromCoverage")
+                annotatedBy("cat.coeli.kotlin.utils.ExcludeFromCoverage")
             }
         }
         verify {

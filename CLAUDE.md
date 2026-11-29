@@ -12,7 +12,7 @@ property-based testing, …) without asking.
 ./gradlew build                      # compile, tests, ktfmt, detekt, coverage and architecture check: must pass before considering work done
 ./gradlew architectureCheck          # architecture check only (build/reports/architecture)
 ./gradlew koverHtmlReport            # coverage report of all modules (build/reports/kover)
-./gradlew :alertsrepository:test --tests 'cat.coeli.alerts.alertsrepository.infrastructure.postgres.PostgresAlertRepositoryTest.searchBreaksTiesInOccurredAtById'
+./gradlew :alertsrepository:test --tests 'cat.coeli.alertsrepository.infrastructure.postgres.PostgresAlertRepositoryTest.searchBreaksTiesInOccurredAtById'
 ./gradlew :alertsrepository:generateMigrations # generate a Flyway script from the Exposed tables (needs Docker)
 DATABASE_URL=… DATABASE_USER=… DATABASE_PASSWORD=… ./gradlew :weatheralertservice:run
 ```
@@ -40,10 +40,11 @@ GitHub Packages asks for a token even to read, so every build needs `GitHubPacka
 
 ## Build structure
 
-- **Modules are discovered, not listed** (`settings.gradle.kts`): applications live in `apps/<name>`, library
-  modules in `libraries/<name>` and aggregates in `aggregates/<name>`. Every such directory with a
-  `build.gradle.kts` is a module named `:<name>` (no `:apps:`/`:libraries:`/`:aggregates:` prefix). To add one,
-  create `<apps|libraries|aggregates>/<name>/build.gradle.kts`. An app's package is `cat.coeli.alerts.<name>`.
+- **Modules are discovered, not listed** (`settings.gradle.kts`): applications live in `apps/<name>` and
+  library modules in `libraries/<name>`, each a module named `:<name>` (no `:apps:`/`:libraries:` prefix);
+  each aggregate's modules live in `aggregates/<aggregate>/<part>`, each a module named `:<aggregate>-<part>`
+  (e.g. `aggregates/schema/domain` is `:schema-domain`). A directory is a module when it has a
+  `build.gradle.kts`. An app's package is `cat.coeli.<name>`.
 - **Shared build config** lives in the `build-logic` included build, in the convention plugin
   `kotlin-jvm-conventions.gradle.kts` (Kotlin JVM, JDK toolchain, warnings as errors, ktfmt with KotlinLang
   style, detekt, kotlin-test on JUnit Platform). Every module applies it with
@@ -59,8 +60,10 @@ GitHub Packages asks for a token even to read, so every build needs `GitHubPacka
 
 ## Code conventions
 
-- **Packages**: `cat.coeli.alerts.<module>.<submodule>*.<domain|infrastructure>`, e.g.
-  `cat.coeli.alerts.alertsrepository.domain`, `cat.coeli.alerts.alertsrepository.infrastructure.postgres`.
+- **Packages**: `cat.coeli.<module>.<submodule>*.<domain|infrastructure>`, where a dash in the module's name
+  is a dot in the package, e.g. `cat.coeli.alertsrepository.domain`,
+  `cat.coeli.alertsrepository.infrastructure.postgres`, `cat.coeli.test.utils` (`test-utils`),
+  `cat.coeli.schema.domain` (`schema-domain`).
   - `domain`: domain types and repository interfaces (`XxxRepository`), with no infrastructure dependencies.
     Repository functions are `suspend`.
   - `infrastructure`: adapters, in a subpackage per technology. Implementations are named after it
@@ -102,7 +105,7 @@ GitHub Packages asks for a token even to read, so every build needs `GitHubPacka
   `test-utils`; don't start a database of your own.
 - Coroutine code is tested with `runTest`.
 - **Coverage exclusions**: Kover leaves out the functions and classes annotated with
-  `@cat.coeli.alerts.kotlinutils.ExcludeFromCoverage` (dependency `projects.kotlinUtils`). Use it only for code
+  `@cat.coeli.kotlin.utils.ExcludeFromCoverage` (dependency `projects.kotlinUtils`). Use it only for code
   that connects the app to the real world and can't run in a test without it: the entry point
   (`WeatherAlertServiceApp`) or the factory of the HTTP client with the real engine. Logic is never
   excluded: test it, through a fake or a parameter (e.g. the `HttpClientEngine` overload used with

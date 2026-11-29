@@ -17,7 +17,7 @@ dependencies {
 
 exposed {
     migrations {
-        tablesPackage = "cat.coeli.alerts.alertsrepository.infrastructure.postgres"
+        tablesPackage = "cat.coeli.alertsrepository.infrastructure.postgres"
         testContainersImageName = "postgres:19"
     }
 }

@@ -13,7 +13,8 @@ rainy or cold day.
 - `libraries/ddd`: generic DDD building blocks (commands, events, rejections, aggregates and their
   repository), with [Arrow](https://arrow-kt.io).
 - `libraries/test-utils`: helpers shared by tests, such as an embedded PostgreSQL.
-- `aggregates/schema`, `aggregates/tenant`: one module per aggregate.
+- `aggregates/schema`, `aggregates/tenant`: the aggregates, each split in modules such as
+  `aggregates/schema/domain` (`:schema-domain`).
 
 Each module separates `domain` from `infrastructure`.
 

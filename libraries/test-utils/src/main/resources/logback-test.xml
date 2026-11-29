@@ -10,7 +10,7 @@
 
     <!-- TRACE makes the tests build every trace and debug message (and cover that code); the console filter
          above keeps them out of the output. -->
-    <logger name="cat.coeli.alerts" level="TRACE"/>
+    <logger name="cat.coeli" level="TRACE"/>
 
     <root level="INFO">
         <appender-ref ref="CONSOLE"/>

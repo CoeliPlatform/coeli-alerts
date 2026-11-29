@@ -1,0 +1,17 @@
+package cat.coeli.alertsrepository.infrastructure.postgres
+
+import cat.coeli.alertsrepository.domain.AlertRepository
+import cat.coeli.alertsrepository.domain.AlertRepositoryContractTest
+import cat.coeli.test.utils.infrastructure.embeddedPostgres
+import io.zonky.test.db.postgres.junit5.PreparedDbExtension
+import org.junit.jupiter.api.extension.RegisterExtension
+
+class PostgresAlertRepositoryTest : AlertRepositoryContractTest() {
+
+    @Suppress("JUnitMalformedDeclaration") // Instance field on purpose: see embeddedPostgres().
+    @JvmField
+    @RegisterExtension
+    val db: PreparedDbExtension = embeddedPostgres()
+
+    override fun newRepository(): AlertRepository = PostgresAlertRepository(db.r2dbcDatabase())
+}
