@@ -1,8 +1,8 @@
 package cat.coeli.alerts.ddd.domain
 
 import arrow.core.Either
-import arrow.core.left
-import arrow.core.right
+import arrow.core.raise.either
+import arrow.core.raise.ensure
 
 internal data class Increment(override val aggregateId: String, val amount: Int) : Command<String>
 
@@ -16,10 +16,9 @@ internal class Counter(private val limit: Int) :
     override fun initialState(): Int = 0
 
     override fun handle(state: Int, command: Increment): Either<LimitExceeded, List<Incremented>> =
-        if (state + command.amount > limit) {
-            LimitExceeded(limit).left()
-        } else {
-            listOf(Incremented(command.amount)).right()
+        either {
+            ensure(state + command.amount <= limit) { LimitExceeded(limit) }
+            listOf(Incremented(command.amount))
         }
 
     override fun apply(state: Int, event: Incremented): Int = state + event.amount
