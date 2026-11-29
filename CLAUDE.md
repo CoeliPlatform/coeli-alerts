@@ -41,9 +41,9 @@ GitHub Packages asks for a token even to read, so every build needs `GitHubPacka
 ## Build structure
 
 - **Modules are discovered, not listed** (`settings.gradle.kts`): applications live in `apps/<name>`, library
-  modules in `modules/<name>`. Every such directory with a `build.gradle.kts` is a module named `:<name>` (no
-  `:apps:`/`:modules:` prefix). To add one, create `apps/<name>/build.gradle.kts` or
-  `modules/<name>/build.gradle.kts`. An app's package is `cat.coeli.alerts.<name>`.
+  modules in `libraries/<name>` and aggregates in `aggregates/<name>`. Every such directory with a
+  `build.gradle.kts` is a module named `:<name>` (no `:apps:`/`:libraries:`/`:aggregates:` prefix). To add one,
+  create `<apps|libraries|aggregates>/<name>/build.gradle.kts`. An app's package is `cat.coeli.alerts.<name>`.
 - **Shared build config** lives in the `build-logic` included build, in the convention plugin
   `kotlin-jvm-conventions.gradle.kts` (Kotlin JVM, JDK toolchain, warnings as errors, ktfmt with KotlinLang
   style, detekt, kotlin-test on JUnit Platform). Every module applies it with

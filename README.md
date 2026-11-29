@@ -7,12 +7,13 @@ rainy or cold day.
 ## Structure
 
 - `apps/weatheralertservice`: the application. It wires the modules together and runs the use case.
-- `modules/alertsrepository`: alerts and their repository, implemented with
+- `libraries/alertsrepository`: alerts and their repository, implemented with
   [Exposed](https://www.jetbrains.com/exposed/) on PostgreSQL, with Flyway migrations.
-- `modules/weather`: weather forecasts, read from Open-Meteo with the [Ktor](https://ktor.io) client.
-- `modules/ddd`: generic DDD building blocks (commands, events, rejections, aggregates and their
+- `libraries/weather`: weather forecasts, read from Open-Meteo with the [Ktor](https://ktor.io) client.
+- `libraries/ddd`: generic DDD building blocks (commands, events, rejections, aggregates and their
   repository), with [Arrow](https://arrow-kt.io).
-- `modules/test-utils`: helpers shared by tests, such as an embedded PostgreSQL.
+- `libraries/test-utils`: helpers shared by tests, such as an embedded PostgreSQL.
+- `aggregates/schema`, `aggregates/tenant`: one module per aggregate.
 
 Each module separates `domain` from `infrastructure`.
 

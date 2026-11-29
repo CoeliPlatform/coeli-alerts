@@ -29,7 +29,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "coeli-alerts"
 
-listOf("apps", "modules")
+listOf("apps", "libraries", "aggregates")
     .flatMap { rootDir.resolve(it).listFiles().orEmpty().toList() }
     .filter { it.isDirectory && it.resolve("build.gradle.kts").isFile }
     .forEach { directory ->

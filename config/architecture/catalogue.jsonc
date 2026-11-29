@@ -36,5 +36,5 @@
         "JUnitMalformedDeclaration"
     ],
     // Modules whose production code exists for the tests of other modules, which count as its uses.
-    "testSupportModules": ["modules/test-utils"]
+    "testSupportModules": ["libraries/test-utils"]
 }
