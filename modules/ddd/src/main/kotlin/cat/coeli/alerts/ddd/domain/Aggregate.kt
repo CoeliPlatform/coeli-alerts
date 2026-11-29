@@ -1,12 +1,13 @@
 package cat.coeli.alerts.ddd.domain
 
-import arrow.core.Either
+import arrow.core.raise.Raise
 
 /** [handle] decides which events a command produces; [apply] is the only way the state changes. */
 internal interface Aggregate<Id, S, C : Command<Id>, E : Event, R : Rejection> {
     fun initialState(): S
 
-    fun handle(state: S, command: C): Either<R, List<E>>
+    context(_: Raise<R>)
+    fun handle(state: S, command: C): List<E>
 
     fun apply(state: S, event: E): S
 }
