@@ -18,7 +18,7 @@ kover = "0.9.11"
 flyway = "13.13.0"
 kotlin-logging = "8.0.7"
 logback = "1.6.8"
-architecture-check = "0.3.1"
+architecture-check = "0.5.0"
 arrow = "2.3.0"
 ksp = "2.3.14"
 
