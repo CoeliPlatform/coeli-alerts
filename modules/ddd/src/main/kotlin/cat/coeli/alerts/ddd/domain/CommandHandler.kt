@@ -11,7 +11,9 @@ internal class CommandHandler<Id, S, C : Command<Id>, E : Event, R : Rejection>(
     suspend fun handle(command: C): Either<R, List<E>> = either {
         val state = repository.loadOrCreate(command.aggregateId)
         val events = aggregate.handle(state, command)
-        repository.store(command.aggregateId, events.fold(state, aggregate::apply), events)
+        repository.store(command.aggregateId, state.apply(events), events)
         events
     }
+
+    private fun S.apply(events: List<E>): S = events.fold(this, aggregate::apply)
 }
