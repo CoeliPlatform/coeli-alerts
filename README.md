@@ -10,6 +10,8 @@ rainy or cold day.
 - `modules/alertsrepository`: alerts and their repository, implemented with
   [Exposed](https://www.jetbrains.com/exposed/) on PostgreSQL, with Flyway migrations.
 - `modules/weather`: weather forecasts, read from Open-Meteo with the [Ktor](https://ktor.io) client.
+- `modules/ddd`: generic DDD building blocks (commands, events, rejections, aggregates and their
+  repository), with [Arrow](https://arrow-kt.io).
 - `modules/test-utils`: helpers shared by tests, such as an embedded PostgreSQL.
 
 Each module separates `domain` from `infrastructure`.

@@ -19,6 +19,8 @@ flyway = "13.13.0"
 kotlin-logging = "8.0.7"
 logback = "1.6.8"
 architecture-check = "0.3.1"
+arrow = "2.3.0"
+ksp = "2.3.14"
 
 [libraries]
 # Build logic (used only by build-logic)
@@ -33,6 +35,12 @@ logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "lo
 
 # Coroutines
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+
+# Functional programming
+arrow-core = { module = "io.arrow-kt:arrow-core", version.ref = "arrow" }
+arrow-optics = { module = "io.arrow-kt:arrow-optics", version.ref = "arrow" }
+arrow-optics-ksp-plugin = { module = "io.arrow-kt:arrow-optics-ksp-plugin", version.ref = "arrow" }
+arrow-fx-coroutines = { module = "io.arrow-kt:arrow-fx-coroutines", version.ref = "arrow" }
 
 # Serialization
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
@@ -76,6 +84,7 @@ flyway = ["flyway-core", "flyway-database-postgresql"]
 [plugins]
 exposed = { id = "org.jetbrains.exposed.plugin", version.ref = "exposed" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 # https://github.com/agilogy/architecture-check
 architecture-check = { id = "cat.coeli.architecture-check", version.ref = "architecture-check" }
 

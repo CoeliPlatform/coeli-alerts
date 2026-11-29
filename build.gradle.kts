@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.conventions.coverage)
     alias(libs.plugins.architecture.check)
     alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.ksp) apply false
 }
 
 subprojects

@@ -7,6 +7,7 @@
     // The layer each library plays for the code that uses it: Helper, Domain or Infrastructure. By package prefix, class
     // (`java.lang.System`) or member without its parameters (`java.lang.System#getenv`); the most precise entry wins.
     "libraries": {
+        "arrow": "Helper",
         "java": "Helper",
         "java.io": "Infrastructure",
         "java.lang.System": "Infrastructure",
