@@ -8,44 +8,73 @@ import kotlinx.coroutines.test.runTest
 
 class CommandHandlerTest {
     private val counter = Counter(limit = 10)
-    private val repository = InMemoryAggregateRepository(counter)
+    private val repository = InMemoryAggregateRepository<String, Int, CounterEvent>()
     private val handler = CommandHandler(counter, repository)
 
     @Test
-    fun handleStartsANewAggregateFromItsInitialState() = runTest {
-        val result = handler.handle(Increment("a", amount = 3))
+    fun createStoresTheNewAggregateEvolvedWithItsEvents() = runTest {
+        val result = handler.create(CreateCounter("a", start = 3))
 
-        assertEquals(listOf(Incremented(3)).right(), result)
+        assertEquals(listOf(CounterCreated(3)).right(), result)
         assertEquals(mapOf("a" to 3), repository.states)
     }
 
     @Test
-    fun handleStoresTheStateEvolvedWithTheEventsOfAnAcceptedCommand() = runTest {
-        handler.handle(Increment("a", amount = 3))
+    fun createStoresNothingWhenTheAggregateRejectsTheCommand() = runTest {
+        val result = handler.create(CreateCounter("a", start = 11))
 
-        handler.handle(Increment("a", amount = 4))
-
-        assertEquals(mapOf("a" to 7), repository.states)
-        assertEquals(mapOf("a" to listOf(Incremented(3), Incremented(4))), repository.events)
+        assertEquals(LimitExceeded(10).left(), result)
+        assertEquals(emptyMap(), repository.states)
     }
 
     @Test
-    fun handleKeepsEachAggregateApart() = runTest {
-        handler.handle(Increment("a", amount = 3))
+    fun createRejectsACommandForAnAggregateThatAlreadyExists() = runTest {
+        handler.create(CreateCounter("a", start = 3))
 
-        handler.handle(Increment("b", amount = 4))
+        val result = handler.create(CreateCounter("a", start = 5))
 
-        assertEquals(mapOf("a" to 3, "b" to 4), repository.states)
+        assertEquals(CounterAlreadyExists("a").left(), result)
+        assertEquals(mapOf("a" to 3), repository.states)
+        assertEquals(mapOf("a" to listOf<CounterEvent>(CounterCreated(3))), repository.events)
+    }
+
+    @Test
+    fun handleStoresTheStateEvolvedWithTheEventsOfAnAcceptedCommand() = runTest {
+        handler.create(CreateCounter("a", start = 3))
+
+        val result = handler.handle(Increment("a", amount = 4))
+
+        assertEquals(listOf(Incremented(4)).right(), result)
+        assertEquals(mapOf("a" to 7), repository.states)
+        assertEquals(mapOf("a" to listOf(CounterCreated(3), Incremented(4))), repository.events)
     }
 
     @Test
     fun handleStoresNothingWhenTheAggregateRejectsTheCommand() = runTest {
-        handler.handle(Increment("a", amount = 8))
+        handler.create(CreateCounter("a", start = 8))
 
         val result = handler.handle(Increment("a", amount = 3))
 
         assertEquals(LimitExceeded(10).left(), result)
         assertEquals(mapOf("a" to 8), repository.states)
-        assertEquals(mapOf("a" to listOf(Incremented(8))), repository.events)
+        assertEquals(mapOf("a" to listOf<CounterEvent>(CounterCreated(8))), repository.events)
+    }
+
+    @Test
+    fun handleRejectsACommandForAnAggregateThatDoesNotExist() = runTest {
+        val result = handler.handle(Increment("x", amount = 3))
+
+        assertEquals(CounterNotFound("x").left(), result)
+        assertEquals(emptyMap(), repository.states)
+    }
+
+    @Test
+    fun handleKeepsEachAggregateApart() = runTest {
+        handler.create(CreateCounter("a", start = 3))
+        handler.create(CreateCounter("b", start = 4))
+
+        handler.handle(Increment("a", amount = 2))
+
+        assertEquals(mapOf("a" to 5, "b" to 4), repository.states)
     }
 }
