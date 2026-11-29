@@ -29,10 +29,17 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "coeli-alerts"
 
-listOf("apps", "modules")
-    .flatMap { rootDir.resolve(it).listFiles().orEmpty().toList() }
-    .filter { it.isDirectory && it.resolve("build.gradle.kts").isFile }
-    .forEach { directory ->
-        include(directory.name)
-        project(":${directory.name}").projectDir = directory
-    }
+fun modulesIn(directory: File): List<File> =
+    directory.listFiles().orEmpty().filter { it.isDirectory && it.resolve("build.gradle.kts").isFile }
+
+// An aggregate's modules live in aggregates/<aggregate>/<part> and are named <aggregate>-<part>.
+val modules: Map<String, File> =
+    listOf("apps", "libraries").flatMap { modulesIn(rootDir.resolve(it)) }.associateBy { it.name } +
+        rootDir.resolve("aggregates").listFiles().orEmpty().flatMap { aggregate ->
+            modulesIn(aggregate).map { "${aggregate.name}-${it.name}" to it }
+        }
+
+modules.forEach { (name, directory) ->
+    include(name)
+    project(":$name").projectDir = directory
+}

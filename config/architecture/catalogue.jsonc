@@ -2,8 +2,8 @@
 // Our own packages need no entry: the `domain` or `infrastructure` segment of their name gives their layer, and a
 // package with neither holds helpers.
 {
-    // Every module's root package hangs from it: cat.coeli.alerts.<module name without dashes>.
-    "ownPackage": "cat.coeli.alerts",
+    // Every module's root package hangs from it: cat.coeli.<module name, its dashes as dots>.
+    "ownPackage": "cat.coeli",
     // The layer each library plays for the code that uses it: Helper, Domain or Infrastructure. By package prefix, class
     // (`java.lang.System`) or member without its parameters (`java.lang.System#getenv`); the most precise entry wins.
     "libraries": {
@@ -36,5 +36,5 @@
         "JUnitMalformedDeclaration"
     ],
     // Modules whose production code exists for the tests of other modules, which count as its uses.
-    "testSupportModules": ["modules/test-utils"]
+    "testSupportModules": ["libraries/test-utils"]
 }

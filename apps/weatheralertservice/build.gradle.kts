@@ -22,7 +22,7 @@ dependencies {
 }
 
 application {
-    mainClass = "cat.coeli.alerts.weatheralertservice.infrastructure.WeatherAlertServiceApp"
+    mainClass = "cat.coeli.weatheralertservice.infrastructure.WeatherAlertServiceApp"
     applicationDefaultJvmArgs =
         listOf(
             "-Dkotlin-logging.logStartupMessage=false",

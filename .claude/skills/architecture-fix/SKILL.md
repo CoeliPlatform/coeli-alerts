@@ -44,11 +44,11 @@ above it. A package's layer is its deepest `domain` or `infrastructure` segment;
 - `forbiddenDependencies`: move the class (the whole file) to the package of the layer it needs:
   `….domain` or `….infrastructure` of its module. When callers in a higher layer would then reach a lower one,
   invert the dependency instead (interface in the higher layer, implementation in the lower one) and tell the
-  user. An app's wiring (its `main`) is Infrastructure: it goes in `cat.coeli.alerts.<app>.infrastructure`.
+  user. An app's wiring (its `main`) is Infrastructure: it goes in `cat.coeli.<app>.infrastructure`.
 - `classesPlacedTooLow`: move the file from `….infrastructure…` to the `….domain` package of its module.
 - `packageCycles`: move the type both packages reach for to a package both depend on, or invert one dependency.
   Never duplicate a type.
-- `packagesOutsideModuleRoot`: move the package under `cat.coeli.alerts.<module directory without dashes>`.
+- `packagesOutsideModuleRoot`: move the package under `cat.coeli.<module name, its dashes as dots>`.
 - `librariesWithoutRole`: add the shortest unambiguous prefix to `libraries`, with the layer the library plays
   for its callers.
 - `unusedMembers`: delete the member and the tests that exercise only it. When only tests of other modules use
