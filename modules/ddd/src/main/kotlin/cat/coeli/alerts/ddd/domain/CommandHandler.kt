@@ -19,7 +19,7 @@ internal class CommandHandler<
     context(_: Raise<R>)
     suspend fun create(command: CC): List<E> {
         val (id, state, events) = aggregate.handle(command)
-        ensure(repository.load(id) == null) { aggregate.alreadyExists(id) }
+        ensure(!repository.exists(id)) { aggregate.alreadyExists(id) }
         return store(id, state, events)
     }
 
