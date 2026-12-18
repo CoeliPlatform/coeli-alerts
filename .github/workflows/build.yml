@@ -32,7 +32,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - run: ./gradlew build koverXmlReport --continue
       - name: Upload the architecture report
         id: architecture-report
@@ -50,7 +50,7 @@ jobs:
           cat build/reports/architecture/report.md >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$REPORT_URL" ]; then echo "[The report as a page]($REPORT_URL)" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Test report
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         # Dependabot pull requests get a read-only token, which can't create the check.
         if: ${{ !cancelled() && github.actor != 'dependabot[bot]' }}
         with:
